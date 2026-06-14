@@ -1054,6 +1054,7 @@
 
         // State
         let loopToken = Date.now();
+        let currentToken = 0;
         let keyboardState = 'hidden'; // hidden, standard, noetic
         let currentInputText = "";
         let isFixed = false;
@@ -1144,7 +1145,7 @@
         }
 
         function cancelled() {
-            return false; // For now, always continue
+            return loopToken !== currentToken;
         }
 
         function resetScene() {
@@ -1420,6 +1421,7 @@
         async function runLoop() {
             const token = Date.now();
             loopToken = token;
+            currentToken = token;
             resetScene();
 
             // Entry animations

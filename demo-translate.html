@@ -1002,6 +1002,7 @@
 
         // State
         let loopToken = Date.now();
+        let currentToken = 0;
         let keyboardState = 'hidden';
         let isProcessing = false;
         let isTranslateButtonGlowing = false;
@@ -1095,7 +1096,7 @@
         }
 
         function cancelled() {
-            return false;
+            return loopToken !== currentToken;
         }
 
         function resetScene() {
@@ -1176,6 +1177,7 @@
         async function runLoop() {
             const token = Date.now();
             loopToken = token;
+            currentToken = token;
             resetScene();
 
             // Entry animations
